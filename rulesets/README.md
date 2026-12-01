@@ -37,9 +37,14 @@ The tag policy blocks updates, deletion and force pushes. It does not restrict
 creation of new matching tags or require signatures. Neither of these
 policies requires CI status checks or targets LTS branches such as `3.x`.
 
-Both allow `OrganizationAdmin` to bypass with mode `always`. The files
-retain that existing access policy. A narrower release identity or a different
-bypass policy would be a separate policy change.
+Both allow `OrganizationAdmin` to bypass with mode `always`. `protect-main`
+also lets the organisation's release GitHub App, `hegemony-release` (App ID
+6012869, `actor_type: Integration`), bypass with mode `always`, so that
+release automation can push a release commit to `main` with a short-lived App
+token instead of an administrator's personal access token. The App is
+installed only on the repositories that release this way, so the `~ALL` scope
+gives it nothing elsewhere. `protect-release-tags` needs no App bypass: it
+does not restrict creating a new `v*` tag.
 
 ## Relationship to repository rules
 
