@@ -26,6 +26,7 @@ The [drift check](#automated-drift-check) compares these files with live setting
 | --- | --- | --- |
 | [protect-main.json](protect-main.json) | [21484617](https://github.com/organizations/hegemony-sh/settings/rules/21484617) | `refs/heads/main` |
 | [protect-release-tags.json](protect-release-tags.json) | [21485846](https://github.com/organizations/hegemony-sh/settings/rules/21485846) | `refs/tags/v*` |
+| [protect-main-history.json](protect-main-history.json) | [28529179](https://github.com/organizations/hegemony-sh/settings/rules/28529179) | `refs/heads/main` |
 
 The branch policy requires a pull request, code-owner review and resolution
 of review discussions, and blocks deletion and force pushes. Its approval
@@ -45,6 +46,14 @@ token instead of an administrator's personal access token. The App is
 installed only on the repositories that release this way, so the `~ALL` scope
 gives it nothing elsewhere. `protect-release-tags` needs no App bypass: it
 does not restrict creating a new `v*` tag.
+
+A bypass covers every rule in its ruleset, so the App's bypass of
+`protect-main` would also let it force-push or delete `main`. A release never
+needs either. `protect-main-history` therefore repeats only those two rules
+(deletion and non-fast-forward) for `main` in every repository, with only
+`OrganizationAdmin` on its bypass list. Rulesets stack, so the App can add a
+release commit but cannot rewrite or delete `main`; administrators keep the
+access they already had through `protect-main`.
 
 ## Relationship to repository rules
 
